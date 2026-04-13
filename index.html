@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trích xuất số</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            width: 80%;
+            margin: 10px 0;
+        }
+        #result {
+            font-size: 20px;
+            color: green;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Trích xuất số từ câu</h2>
+
+    <input type="text" id="inputText" placeholder="Nhập câu...">
+    <br>
+    <button onclick="extractNumber()">Lấy số</button>
+
+    <div id="result"></div>
+
+    <script>
+        function extractNumber() {
+            const text = document.getElementById("inputText").value;
+
+            // Regex tìm tất cả số
+            const numbers = text.match(/\d+/g);
+
+            if (numbers) {
+                document.getElementById("result").innerText = numbers.join(", ");
+            } else {
+                document.getElementById("result").innerText = "Không tìm thấy số";
+            }
+        }
+    </script>
+
+</body>
+</html>
